@@ -1,0 +1,71 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// PART A: Class Design
+class BankAccount {
+private:
+    int accountNumber;
+    string accountHolder;
+    double balance;
+
+public:
+    // PART B: Constructor
+    BankAccount(int accNum, string holder, double bal) {
+        accountNumber = accNum;
+        accountHolder = holder;
+        balance = bal;
+    }
+
+    // PART C: Member Functions
+    void deposit(double amount) {
+        balance += amount;
+        cout << "Deposit: " << amount << endl;
+        cout << "New Balance: " << balance << endl;
+    }
+
+    void withdraw(double amount) {
+        if (amount > balance) {
+            cout << "Insufficient funds. Withdrawal denied." << endl;
+        } else {
+            balance -= amount;
+            cout << "Withdrawal: " << amount << endl;
+            cout << "New Balance: " << balance << endl;
+        }
+    }
+
+    void displayAccount() {
+        cout << "Account Number: " << accountNumber << endl;
+        cout << "Account Holder: " << accountHolder << endl;
+        cout << "Balance: " << balance << endl;
+    }
+};
+
+// PART D: Main Function
+int main() {
+    // Create at least 2 BankAccount objects
+    BankAccount acc1(101, "John", 5000);
+    BankAccount acc2(102, "Mary", 3000);
+
+    // Display initial account details
+    acc1.displayAccount();
+    cout << endl;
+    acc2.displayAccount();
+    cout << endl;
+
+    // Perform one deposit and one withdrawal
+    acc1.deposit(1000);
+    acc1.withdraw(2000);
+    cout << endl;
+
+    acc2.deposit(500);
+    acc2.withdraw(4000); // This will trigger insufficient funds
+    cout << endl;
+
+    // Display updated account information
+    acc1.displayAccount();
+    cout << endl;
+    acc2.displayAccount();
+
+    return 0;
+}
